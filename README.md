@@ -133,7 +133,7 @@ end
 
 ## 2. Roll out the new team
 
-1. In a change ticket, record the request, the four staff pre-checks, the intended configuration, and the acceptance tests. A trunk allowed-list edit can interrupt staff access. If a staff check still fails after retrying, save the failed attempt separately, reopen the baseline, and rerun the checks. For a production change, the rollback plan would identify the device configurations to restore and who can authorize the rollback.
+1. Run the four staff baseline checks before editing the network. A trunk allowed-list edit can interrupt staff access. If a staff check still fails after retrying, save the failed attempt separately, reopen the baseline, and rerun the checks. For a production change, the rollback plan would identify the device configurations to restore and who can authorize the rollback.
 2. Save a working copy of the baseline. Connect New-PC to SW2 `Fa0/2`. Create VLAN 20 on both switches, set SW2 `Fa0/2` to access VLAN 20, and add VLAN 20 to each trunk in the port map. The `add` keyword preserves VLAN 10 on the trunks.
 3. Configure R1's `Gi0/0.20` subinterface and the `NEW_TEAM` DHCP pool. Reserve addresses `.1` through `.20`, including the gateway at `.1`. Configure the pool to hand out the subnet mask, default gateway, and Portal-Server's DNS address.
 
@@ -193,11 +193,11 @@ end
 </details>
 
 4. On New-PC, select **Desktop → IP Configuration → DHCP**. Confirm the lease, mask, gateway, and DNS settings against the addressing table. Ping `192.168.20.1` and `192.168.10.10`, then open `http://portal.office.test` in its Web Browser. For a missing lease, check SW2's port membership, both switches' trunk lists, and R1's subinterface. Use `show ip dhcp binding` on R1 to inspect issued leases.
-5. Repeat the four baseline tests from Staff-PC. Record the observed results from both PCs in the change ticket. After the checks pass, save the running configuration on each network device and save the workspace. The supplied `02-new-team.pkt` is the expanded snapshot for this stage.
+5. Repeat the four baseline tests from Staff-PC. After the checks pass on both PCs, save the running configuration on each network device and save the workspace. The supplied `02-new-team.pkt` is the expanded snapshot for this stage.
 
 ## 3. Diagnose a simulated outage
 
-> **INC-001** — A user on the new team reports that the internal portal stopped loading. Someone on the staff team can still open it.
+> A user on the new team reports that the internal portal stopped loading. Someone on the staff team can still open it.
 
 Save a separate copy of `02-new-team.pkt` as `03-incident.pkt`. Ask a practice partner to apply the fault in the expandable section, or apply it yourself for a solo exercise. Reproduce the symptom on New-PC and compare it with Staff-PC. Then check the dependencies in this order.
 
@@ -235,6 +235,6 @@ If needed, refresh New-PC's DHCP lease by reselecting DHCP in **IP Configuration
 
 </details>
 
-## 4. Hand over the change
+## 4. Summarize the lab results
 
-Keep the change ticket and incident report with your lab results. Record the symptom, affected device, failed gateway test, switch port and VLAN shown by `show vlan brief`, repair, and recovery checks from both PCs. For a walkthrough, show the baseline first, explain how the new team reaches the portal, and then use the before-and-after evidence to explain why correcting one access port restored service.
+Record the symptom, affected device, failed gateway test, switch port and VLAN shown by `show vlan brief`, repair, and recovery checks from both PCs. For a walkthrough, show the baseline first, explain how the new team reaches the portal, and then use the before-and-after evidence to explain why correcting one access port restored service.
